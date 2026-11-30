@@ -15,22 +15,32 @@
   --muted: #B9CEC1;
   --lightgreen: #31594A;
 }
+
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   background: #0D251E;
   color: white;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .app {
   max-width: 480px;
   min-height: 100vh;
   margin: auto;
   padding: 26px 22px;
-  background: linear-gradient(160deg, #31594A, #153D31 40%, #102C24);
+  background: linear-gradient(
+    160deg, #31594A, #153D31 40%, #102C24
+  );
 }
+
 .eyebrow {
   text-align: center;
   font-size: 10px;
@@ -38,6 +48,7 @@ body {
   margin-bottom: 22px;
   color: var(--cream);
 }
+
 .cover {
   aspect-ratio: 1;
   background: var(--cream);
@@ -49,12 +60,14 @@ body {
   overflow: hidden;
   box-shadow: 0 10px 30px #0003;
 }
+
 .record {
   width: 83%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: repeating-radial-gradient(
-    circle, #192923 0px,
+    circle,
+    #192923 0px,
     #192923 7px,
     #38453E 8px,
     #192923 9px
@@ -64,6 +77,7 @@ body {
   justify-content: center;
   box-shadow: 3px 6px 12px #0005;
 }
+
 .record-label {
   width: 47%;
   aspect-ratio: 1;
@@ -78,37 +92,45 @@ body {
   font-size: clamp(12px, 4vw, 21px);
   line-height: 1.3;
 }
+
 .record-label small {
   font-size: 8px;
   letter-spacing: 1px;
 }
+
 .star {
   color: var(--red);
   font-size: 28px;
   position: absolute;
 }
+
 .star1 { top: 12px; left: 15px; }
 .star2 { top: 20px; right: 15px; }
 .star3 { bottom: 12px; left: 15px; }
 .star4 { bottom: 12px; right: 15px; }
+
 h1 {
   font-size: 31px;
   letter-spacing: -1px;
   line-height: 1.1;
   margin: 24px 0 10px;
 }
+
 .subtitle {
   font-size: 13px;
   color: var(--muted);
 }
+
 .description {
   font-size: 14px;
   line-height: 1.6;
   color: #E3ECE6;
 }
+
 .progress-section {
   margin: 24px 0;
 }
+
 .progress-info {
   display: flex;
   justify-content: space-between;
@@ -116,24 +138,28 @@ h1 {
   color: var(--muted);
   margin-bottom: 9px;
 }
+
 .progress-bar {
   height: 5px;
   background: #627D6F;
   border-radius: 10px;
   overflow: hidden;
 }
+
 .progress-fill {
   height: 100%;
   background: var(--cream);
   border-radius: 10px;
   transition: width .4s;
 }
+
 .section-title {
   font-size: 11px;
   letter-spacing: 2px;
   color: var(--muted);
   margin: 25px 0 10px;
 }
+
 .track {
   display: flex;
   align-items: center;
@@ -141,12 +167,19 @@ h1 {
   padding: 14px 0;
   border-bottom: 1px solid #FFFFFF15;
 }
+
+.track.active {
+  background: #FFFFFF08;
+  border-radius: 8px;
+}
+
 .track-number {
   font-size: 12px;
   color: var(--muted);
   width: 20px;
   flex-shrink: 0;
 }
+
 .thumbnail {
   width: 55px;
   height: 55px;
@@ -154,6 +187,7 @@ h1 {
   object-fit: cover;
   flex-shrink: 0;
 }
+
 .lock-art {
   background: var(--lightgreen);
   width: 55px;
@@ -164,102 +198,185 @@ h1 {
   flex-shrink: 0;
   font-size: 19px;
 }
+
 .track-info {
   flex: 1;
   min-width: 0;
 }
+
 .track-title {
   font-size: 14px;
   font-weight: bold;
   line-height: 1.4;
 }
+
 .track-artist {
   font-size: 11px;
   color: var(--muted);
   margin-top: 5px;
 }
+
 .locked {
   opacity: .65;
 }
+
 .play-button {
   border: none;
   border-radius: 50%;
-  width: 39px;
-  height: 39px;
+  width: 42px;
+  height: 42px;
   background: var(--cream);
   color: var(--green);
   font-size: 17px;
   flex-shrink: 0;
   cursor: pointer;
 }
+
 .play-button:hover {
   background: white;
 }
+
 .player {
   display: none;
-  background: #0B211A;
-  padding: 16px;
-  border-radius: 12px;
-  margin: 22px 0;
+  background: #102820;
+  padding: 22px 18px;
+  border-radius: 16px;
+  margin: 25px 0;
+  box-shadow: 0 8px 25px #0003;
+  scroll-margin-top: 15px;
 }
+
 .player.visible {
   display: block;
 }
-.video-container {
-  aspect-ratio: 16/9;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 8px;
-  margin: 16px 0;
-}
-iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
+
 .now-playing {
   font-size: 10px;
   letter-spacing: 2px;
   color: var(--muted);
+  text-align: center;
+  margin-bottom: 18px;
 }
+
+.video-container {
+  aspect-ratio: 4/3;
+  min-height: 200px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  margin: 0 0 20px;
+  background: #000;
+  box-shadow: 0 6px 20px #0003;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
 .player-title {
-  font-size: 20px;
-  margin: 10px 0 4px;
+  font-size: 25px;
+  letter-spacing: -.5px;
+  line-height: 1.2;
+  margin: 10px 0 7px;
 }
+
 .player-artist {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
+
+.audio-label {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  margin: 22px 0;
+}
+
+.control-button {
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.control-button:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+.main-control {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--green);
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
 .message {
   font-style: italic;
   text-align: center;
   color: var(--cream);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 18px 5px;
+  border-top: 1px solid #FFFFFF25;
+  border-bottom: 1px solid #FFFFFF25;
 }
+
 .youtube-link {
   display: block;
   text-align: center;
   color: var(--muted);
   font-size: 12px;
-  margin-top: 15px;
+  margin-top: 17px;
+  text-decoration: none;
 }
+
 .close-button {
   background: transparent;
   border: 1px solid #627D6F;
-  border-radius: 20px;
+  border-radius: 25px;
   color: white;
-  padding: 9px 15px;
+  padding: 12px 15px;
   width: 100%;
   margin-top: 17px;
   cursor: pointer;
 }
+
 .notice {
   color: var(--cream);
   font-size: 13px;
   text-align: center;
   line-height: 1.5;
 }
+
+.preview-banner {
+  display: none;
+  background: #F5ECD9;
+  color: #153D31;
+  padding: 9px;
+  font-size: 11px;
+  text-align: center;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
 footer {
   text-align: center;
   padding: 30px 0 12px;
@@ -268,12 +385,22 @@ footer {
   line-height: 1.8;
   letter-spacing: .5px;
 }
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
 </style>
 </head>
 
 <body>
 
 <main class="app">
+
+<div class="preview-banner" id="previewBanner">
+  PREVIEW MODE — ALL TRACKS UNLOCKED
+</div>
 
 <div class="eyebrow">
   SANTA'S SECRET SOUNDTRACK
@@ -311,33 +438,66 @@ footer {
     <span id="progressText"></span>
     <span id="progressPercent"></span>
   </div>
+
   <div class="progress-bar">
     <div class="progress-fill" id="progressFill"></div>
   </div>
 </div>
 
-<div id="notice" class="notice"></div>
+<div id="notice" class="notice" role="status"></div>
 
 <section class="player" id="player">
-  <div class="now-playing">NOW SELECTED</div>
-  <h2 class="player-title" id="playerTitle"></h2>
-  <div class="player-artist" id="playerArtist"></div>
+
+  <div class="now-playing" id="nowPlaying">
+    NOW SELECTED
+  </div>
 
   <div class="video-container" id="videoContainer"></div>
 
+  <h2 class="player-title" id="playerTitle"></h2>
+
+  <div class="player-artist" id="playerArtist"></div>
+
+  <div class="audio-label">
+    CHRISTMAS COLLECTION
+  </div>
+
+  <div class="controls">
+    <button class="control-button"
+      id="previousButton"
+      aria-label="Previous track"
+      onclick="previousTrack()">&#9198;</button>
+
+    <button class="main-control"
+      id="mainControl"
+      aria-label="Start or restart selected song"
+      onclick="restartTrack()">&#9654;</button>
+
+    <button class="control-button"
+      id="nextButton"
+      aria-label="Next track"
+      onclick="nextTrack()">&#9197;</button>
+  </div>
+
   <p class="message" id="playerMessage"></p>
 
-  <a class="youtube-link" id="youtubeLink"
-     target="_blank" rel="noopener noreferrer">
-    Watch directly on YouTube ↗
+  <a class="youtube-link"
+     id="youtubeLink"
+     target="_blank"
+     rel="noopener noreferrer">
+    Listen directly on YouTube ↗
   </a>
 
   <button class="close-button" onclick="closePlayer()">
     Back to playlist
   </button>
+
 </section>
 
-<div class="section-title">YOUR CHRISTMAS TRACKS</div>
+<div class="section-title">
+  YOUR CHRISTMAS TRACKS
+</div>
+
 <div id="trackList"></div>
 
 <footer>
@@ -349,6 +509,7 @@ footer {
 </main>
 
 <script>
+
 const tracks = [
   {
     number: 1,
@@ -371,7 +532,7 @@ const tracks = [
     date: "2026-12-08",
     title: "Baby, It's Cold Outside",
     artist: "Dean Martin",
-    video: "UwY0VjJUzXQ",
+    video: "lnYSTnTMGQo",
     message: "A little something to warm you up this Christmas."
   },
   {
@@ -379,7 +540,7 @@ const tracks = [
     date: "2026-12-10",
     title: "Silent Night",
     artist: "Pentatonix",
-    video: "sme8N2pzRx8",
+    video: "olO9KzXkONc",
     message: "May your evening be peaceful, relaxing and bright."
   },
   {
@@ -387,7 +548,7 @@ const tracks = [
     date: "2026-12-15",
     title: "Rockin' Around the Christmas Tree",
     artist: "Brenda Lee",
-    video: "TFsZy9t-qDc",
+    video: "WJuwO9bi-rU",
     message: "A little Christmas cheer to plant now or save for spring."
   },
   {
@@ -395,7 +556,7 @@ const tracks = [
     date: "2026-12-17",
     title: "My Favorite Things",
     artist: "Julie Andrews",
-    video: "K7uISBk0tcw",
+    video: "F2BBfuh4EgY",
     message: "A few of YOUR favorite things!"
   },
   {
@@ -403,7 +564,7 @@ const tracks = [
     date: "2026-12-21",
     title: "Have Yourself a Merry Little Christmas",
     artist: "Frank Sinatra",
-    video: "-tJtsKngXJU",
+    video: "pvA7-EjaSPI",
     message: "Treat yourself to a little something merry."
   },
   {
@@ -411,12 +572,23 @@ const tracks = [
     date: "2026-12-23",
     title: "All I Want for Christmas Is You",
     artist: "Mariah Carey",
-    video: "yXQViqx6GMY",
+    video: "fRyhqobl0sk",
     message: "Santa heard you wanted a Maine Coon. This one is already litter-box trained!"
   }
 ];
 
+const params = new URLSearchParams(window.location.search);
+
+const previewMode = params.get("preview") === "true";
+
+let currentTrack = null;
+
+if (previewMode) {
+  document.getElementById("previewBanner").style.display = "block";
+}
+
 function centralDate() {
+
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Chicago",
     year: "numeric",
@@ -431,8 +603,7 @@ function centralDate() {
 }
 
 function isUnlocked(track) {
-  const preview = new URLSearchParams(window.location.search).get("preview") === "true";
-  return preview || centralDate() >= track.date;
+  return previewMode || centralDate() >= track.date;
 }
 
 function displayDate(date) {
@@ -440,9 +611,16 @@ function displayDate(date) {
   return `December ${Number(day)}`;
 }
 
+function formatNumber(number) {
+  return String(number).padStart(2, "0");
+}
+
 function renderTracks() {
+
   const list = document.getElementById("trackList");
+
   const released = tracks.filter(isUnlocked).length;
+
   const percent = released / tracks.length * 100;
 
   document.getElementById("progressText").textContent =
@@ -457,36 +635,53 @@ function renderTracks() {
   list.innerHTML = "";
 
   tracks.forEach(track => {
+
     const unlocked = isUnlocked(track);
-    const number = String(track.number).padStart(2, "0");
+
+    const number = formatNumber(track.number);
+
     const row = document.createElement("div");
 
     row.className = unlocked ? "track" : "track locked";
 
+    if (currentTrack === track.number) {
+      row.classList.add("active");
+    }
+
     if (unlocked) {
-      const artwork = track.video
-        ? `<img class="thumbnail"
-          src="https://i.ytimg.com/vi/${track.video}/hqdefault.jpg"
-          alt="">`
-        : `<div class="lock-art">♫</div>`;
 
       row.innerHTML = `
         <div class="track-number">${number}</div>
-        ${artwork}
+
+        <img class="thumbnail"
+          src="https://i.ytimg.com/vi/${track.video}/hqdefault.jpg"
+          alt=""
+          loading="lazy">
+
         <div class="track-info">
           <div class="track-title">${track.title}</div>
           <div class="track-artist">${track.artist}</div>
         </div>
+
         <button class="play-button"
-          aria-label="Open track ${number}"
-          onclick="playTrack(${track.number})">▶</button>
+          aria-label="Play track ${number}"
+          onclick="playTrack(${track.number})">
+          ▶
+        </button>
       `;
+
     } else {
+
       row.innerHTML = `
         <div class="track-number">${number}</div>
+
         <div class="lock-art">🔒</div>
+
         <div class="track-info">
-          <div class="track-title">Mystery Track ${number}</div>
+          <div class="track-title">
+            Mystery Track ${number}
+          </div>
+
           <div class="track-artist">
             Releases ${displayDate(track.date)}
           </div>
@@ -496,67 +691,127 @@ function renderTracks() {
 
     list.appendChild(row);
   });
+
+  updateControls();
 }
 
 function playTrack(number, autoplay = true) {
+
   const track = tracks.find(t => t.number === number);
 
   if (!track || !isUnlocked(track)) {
+
     if (track) {
       document.getElementById("notice").textContent =
         `This track unlocks ${displayDate(track.date)}. Stay tuned!`;
     }
+
     return;
   }
 
+  currentTrack = number;
+
   document.getElementById("notice").textContent = "";
+
+  document.getElementById("nowPlaying").textContent =
+    `NOW SELECTED · TRACK ${formatNumber(number)} OF 08`;
+
   document.getElementById("playerTitle").textContent =
     track.title;
+
   document.getElementById("playerArtist").textContent =
     track.artist;
+
   document.getElementById("playerMessage").textContent =
     track.message;
 
   const videoContainer =
     document.getElementById("videoContainer");
-  const youtubeLink =
-    document.getElementById("youtubeLink");
 
-  if (track.video) {
-    videoContainer.style.display = "block";
-    videoContainer.innerHTML = `
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/${track.video}?autoplay=${autoplay ? 1 : 0}&playsinline=1"
-        title="Christmas music video"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-        allowfullscreen>
-      </iframe>`;
-    youtubeLink.href =
-      `https://www.youtube.com/watch?v=${track.video}`;
-    youtubeLink.textContent = "Watch directly on YouTube ↗";
-  } else {
-    videoContainer.innerHTML = "";
-    videoContainer.style.display = "none";
-    youtubeLink.href =
-      "https://www.youtube.com/results?search_query=" +
-      encodeURIComponent(track.artist + " " + track.title);
-    youtubeLink.textContent = "Find this recording on YouTube ↗";
-  }
+  videoContainer.innerHTML = `
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/${track.video}?autoplay=${autoplay ? 1 : 0}&playsinline=1&rel=0"
+      title="Official Christmas music recording"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  `;
+
+  document.getElementById("youtubeLink").href =
+    `https://www.youtube.com/watch?v=${track.video}`;
 
   const player = document.getElementById("player");
+
   player.classList.add("visible");
-  player.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  renderTracks();
+
+  player.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function updateControls() {
+
+  const previous = tracks.some(
+    t => t.number === currentTrack - 1 && isUnlocked(t)
+  );
+
+  const next = tracks.some(
+    t => t.number === currentTrack + 1 && isUnlocked(t)
+  );
+
+  document.getElementById("previousButton").disabled =
+    !previous;
+
+  document.getElementById("nextButton").disabled =
+    !next;
+}
+
+function previousTrack() {
+
+  if (currentTrack > 1) {
+    playTrack(currentTrack - 1);
+  }
+}
+
+function nextTrack() {
+
+  if (currentTrack < tracks.length) {
+    playTrack(currentTrack + 1);
+  }
+}
+
+function restartTrack() {
+
+  if (currentTrack !== null) {
+    playTrack(currentTrack, true);
+  }
 }
 
 function closePlayer() {
-  document.getElementById("player").classList.remove("visible");
-  document.getElementById("videoContainer").innerHTML = "";
+
+  document.getElementById("player")
+    .classList.remove("visible");
+
+  document.getElementById("videoContainer")
+    .innerHTML = "";
+
+  currentTrack = null;
+
+  renderTracks();
+
+  document.getElementById("trackList")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
 }
 
 renderTracks();
 
-const params = new URLSearchParams(window.location.search);
 const requestedTrack = Number(params.get("track"));
 
 if (requestedTrack >= 1 && requestedTrack <= 8) {
@@ -564,7 +819,9 @@ if (requestedTrack >= 1 && requestedTrack <= 8) {
 }
 
 setInterval(renderTracks, 60000);
+
 </script>
 
 </body>
 </html>
+
