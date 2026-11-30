@@ -395,7 +395,7 @@ const tracks = [
     date: "2026-12-17",
     title: "My Favorite Things",
     artist: "Julie Andrews",
-    video: "",
+    video: "K7uISBk0tcw",
     message: "A few of YOUR favorite things!"
   },
   {
@@ -431,7 +431,8 @@ function centralDate() {
 }
 
 function isUnlocked(track) {
-  return centralDate() >= track.date;
+  const preview = new URLSearchParams(window.location.search).get("preview") === "true";
+  return preview || centralDate() >= track.date;
 }
 
 function displayDate(date) {
